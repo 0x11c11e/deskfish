@@ -106,3 +106,29 @@ checked their sentence and two did not, and he found one gap in the code:
 Verified: `npm run typecheck` is clean and the whole suite passed twice. Watch is now 9 tests and
 53 checks, service 113 checks, docs 234. The H8 test was run against the old `checkWatch` and
 failed, as it should.
+
+### 2026-12-02 — The rest of the review, and the panel checked live
+
+Michael's review left two things open: a test for an item removed while its check is out, and a look
+at the panel itself.
+
+- *H8, removal.* The service suite now removes an item during its fetch. Check now returns without
+  an error, no run starts, the log says the item was removed, no "check failed" reaches the panel,
+  and `watches.json` does not get the item back. With the removal arm taken out of `checkWatch`, the
+  test fails twice over: on the log line, and on a false "check failed" for an item that is gone.
+- *A date in the H1 check had passed.* The schedule added beside the watch item was fixed at
+  2026-12-01, so the service suite failed from that day on. It is now a month after the real clock.
+- *The panel, live.* A gateway of its own on a scratch data dir, the demo model, and the web page in
+  a throwaway desktop's Firefox. A watch on a small local page took its baseline, and a change
+  then tripped it with Check now. The run started in a new chat, unattended and guided, with the
+  unattended budget and `reason: 'watch'`. A marker string in the changed page appeared nowhere in
+  the run's message or the data dir. Pause, Resume, Remove (with its confirm) and the Heartbeat
+  setting all behaved as the docs say. With the setting off, the list says so and Check now is
+  disabled.
+- *A layout fix the look found.* The schedule form's Add sat in a footer pinned to the bottom of
+  the panel, right under the watch form's "Watch it", where it read as the watch form's button.
+  It now ends the schedule form. The web page suite checks the order, and the check fails on the
+  old markup.
+
+Verified: `npm run typecheck` is clean and the whole suite passed. Service is now 117 checks,
+webpage 63, watch 53.
