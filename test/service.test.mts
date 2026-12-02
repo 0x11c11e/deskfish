@@ -669,6 +669,20 @@ try {
         await until(() => watchRuns().length === runs + 4, 'Check now on an item paused before it began trips as it always did');
         await idle();
         svc.pauseWatch(item.id, false);
+        // An item removed while its fetch is out: the answer is set aside, nothing starts, and the item is not
+        // written back. A path of its own, so `item`'s page is not touched.
+        const bodyBefore = pageBody;
+        const gone = svc.addWatch('TASK-GONE removed while its check runs', { kind: 'url', url: `${pageUrl}/gone`, everyMinutes: 5 });
+        await svc.checkWatchNow(gone.id); // the baseline
+        pageBody = 'PAGE-BODY-TEN-E';
+        midFetch = () => svc.removeWatch(gone.id);
+        const goneRuns = watchRuns().length;
+        const back = await svc.checkWatchNow(gone.id);
+        ok(back.id === gone.id && watchRuns().length === goneRuns && !svc.busy, 'H8: removed during a fetch: Check now returns without a crash and no run starts');
+        ok(wLog.some((l) => /set aside: the item was removed while it ran/.test(l)), 'H8: and the log says it was removed');
+        ok(!watchEvents('error').some((e) => e.payload.id === gone.id), 'H8: and no "check failed" reaches the panel for an item that is gone');
+        ok(svc.watches.get(gone.id) === undefined && !JSON.parse(fs.readFileSync(path.join(dataDirW, 'watches.json'), 'utf8')).some((w: { id: string }) => w.id === gone.id), 'H8: the removed item is not written back to watches.json');
+        pageBody = bodyBefore;
       });
 
       await criterion('H9 an expired item is removed with a notice', async () => {
