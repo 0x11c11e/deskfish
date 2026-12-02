@@ -445,7 +445,8 @@ try {
 
       // H1's last clause, the service side (the store and HER_FILES are in watch.test.mts): the export
       // bundle carries watches.json exactly as it carries schedules.json, which is not at all.
-      const sched = svc.addSchedule('TASK-SCHED-H1 a schedule beside it', { kind: 'once', at: '2026-12-01T09:00' });
+      // Schedules use the real clock, so the time is a month from now.
+      const sched = svc.addSchedule('TASK-SCHED-H1 a schedule beside it', { kind: 'once', at: formatLocal(Date.now() + 30 * 24 * 60 * MIN) });
       const bundle = JSON.stringify(svc.exportBundle());
       ok(!bundle.includes('TASK-SCHED-H1') && !bundle.includes('TASK-WATCH') && !/"(schedules|watches)"/.test(bundle), 'H1: the export bundle carries neither schedules.json nor watches.json');
       svc.removeSchedule(sched.id);
