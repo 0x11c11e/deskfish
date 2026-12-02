@@ -129,6 +129,8 @@ export function chatBody(host: ViewHost = 'vscode'): string {
       <label for="schedBudget">Budget for each run, in US dollars (optional)</label>
       <input id="schedBudget" type="number" min="0" step="0.5" inputmode="decimal">
       <p class="hint" id="schedBudgetHint"></p>
+      <p class="note" id="schedNote" role="status"></p>
+      <button class="btn primary" type="button" id="schedAdd">Add</button>
 
       <h3 id="watchTitle">Watch list</h3>
       <p class="hint" id="watchState"></p>
@@ -170,10 +172,6 @@ export function chatBody(host: ViewHost = 'vscode'): string {
       <p class="note" id="watchNote" role="status"></p>
       <button class="btn" type="button" id="watchAdd">Watch it</button>
     </div>
-    <footer class="panel-foot">
-      <p class="note" id="schedNote" role="status"></p>
-      <button class="btn primary" type="button" id="schedAdd">Add</button>
-    </footer>
   </section>
 
   <section class="panel" id="panel-files" hidden aria-labelledby="filesTitle">

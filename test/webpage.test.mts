@@ -106,6 +106,13 @@ try {
   ok(!chatDoc.includes('sourceMappingURL') && !deskDoc.includes('sourceMappingURL'), 'no source map comments (they would ask for a URL without the token)');
   ok(chatDoc.includes(chatBody('web')) && chatDoc.includes(fs.readFileSync(path.join(ROOT, WEB_FILES.chatCss), 'utf8')), 'the chat body and stylesheet, the same source as VS Code');
   ok(['panel-history', 'panel-settings', 'panel-schedules', 'panel-files', 'pastBar', 'settingsFields', 'schedKind', 'watchList', 'watchUrl', 'watchAdd', 'watchState'].every((id) => chatDoc.includes(`id="${id}"`)) && chatBody('vscode').includes('id="panel-settings"'), 'the four panels and the past-chat bar live in the chat body, for both hosts');
+  {
+    // Each form's button sits at the end of its own form: the schedule's Add before the Watch list heading, not in
+    // a footer pinned under the watch form's "Watch it" (where it read as that form's button).
+    const sched = chatBody('web').split('id="panel-schedules"')[1].split('</section>')[0];
+    const at = (s: string) => sched.indexOf(s);
+    ok(!sched.includes('panel-foot') && at('id="schedBudgetHint"') < at('id="schedAdd"') && at('id="schedAdd"') < at('id="watchTitle"') && at('id="watchExpires"') < at('id="watchAdd"'), 'Scheduled tasks: each form ends with its own button, and no footer holds the schedule\'s Add under the watch form');
+  }
   ok(deskDoc.includes(desktopBody('web')) && desktopBody('web').indexOf('id="stage"') < desktopBody('web').indexOf('id="toolbar"') && desktopBody('vscode').indexOf('id="toolbar"') < desktopBody('vscode').indexOf('id="stage"'), 'the Desktop body: status line and Take over under the screen on the web, above it in VS Code');
   ok(chatDoc.includes('parent.deskfishHost.api("chat")') && deskDoc.includes('parent.deskfishHost.api("desktop")'), 'each view gets acquireVsCodeApi from the page');
   const scripts = [page.replace(/srcdoc="[^"]*"/g, ''), chatDoc, deskDoc].flatMap((d) => [...d.matchAll(/<script\b([^>]*)>/g)].map((m) => m[1]));
